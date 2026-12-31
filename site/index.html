@@ -32,7 +32,8 @@
   <button id="finish" type="button" hidden>Finish game</button>
 
   <footer>
-    <button id="new" type="button">New game</button>
+    <button id="new" type="button" aria-label="New game">New</button>
+    <button id="cards" type="button" aria-label="Card back">Cards</button>
     <button id="stats" type="button">Stats</button>
     <button id="undo" type="button">Undo</button>
   </footer>
@@ -44,6 +45,15 @@
       <button value="1">Draw 1</button>
       <button value="3">Draw 3</button>
       <button value="" class="quiet">Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="cards-dialog" aria-labelledby="cards-title">
+    <form method="dialog">
+      <h2 id="cards-title">Card back</h2>
+      <fieldset id="patterns"><legend>Pattern</legend></fieldset>
+      <fieldset id="colors"><legend>Color</legend></fieldset>
+      <button value="">Done</button>
     </form>
   </dialog>
 

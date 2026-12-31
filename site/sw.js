@@ -8,6 +8,7 @@ const PRECACHE = [
   'index.html',
   'style.css',
   'manifest.webmanifest',
+  'js/backs.js',
   'js/engine.js',
   'js/session.js',
   'js/stats.js',

@@ -9,6 +9,7 @@ because GitHub Pages serves it from `/game-mobile-solitaire/`.
 | `site/js/session.js` | Undo history, elapsed time. Pure functions. | no |
 | `site/js/stats.js` | Statistics. Pure functions. | no |
 | `site/js/storage.js` | Load/save with validation. Takes a Storage-like object. | only via argument |
+| `site/js/backs.js` | Card back options. Artwork is in `style.css`. | no |
 | `site/js/ui.js` | Rendering, input, dialogs. | yes |
 | `site/sw.js` | Offline cache. | yes |
 
@@ -34,7 +35,7 @@ Pile ids are strings: `'stock'`, `'waste'`, `'f0'..'f3'`, `'t0'..'t6'`.
 - `canMove(state, from, count, to)`: boolean. Tolerates bad input (returns false).
   Sources: waste (count 1), foundation (count 1), tableau (the last `count` face-up cards).
   Targets: a foundation (count 1; any empty foundation takes any ace, then same
-  suit ascending) or a tableau column (descending, alternating colours; an empty
+  suit ascending) or a tableau column (descending, alternating colors; an empty
   column takes only a king). `from === to` is false.
 - `move(state, from, count, to)`: new state or `null`. If the source column
   has no face-up cards left, its top face-down card is turned up. Counts as one move.
@@ -51,7 +52,7 @@ Pile ids are strings: `'stock'`, `'waste'`, `'f0'..'f3'`, `'t0'..'t6'`.
 - `isValidState(state)`: strict structural check for untrusted input, never
   throws: shape, drawCount, non-negative integer moves, every card 0..51 exactly
   once, foundations are single-suit ascending from the ace, face-up runs descend
-  in alternating colours, and no column has face-down cards without a face-up one.
+  in alternating colors, and no column has face-down cards without a face-up one.
 
 ## session.js
 
@@ -83,7 +84,8 @@ A session is plain JSON: `{ state, past: State[], elapsed: ms, recorded: bool }`
   a backend that throws or holds corrupt data.
 - `.loadSession()` → session or null; `.saveSession(session)`
 - `.loadStats()` → stats, or empty stats; `.saveStats(stats)`
-- `.loadSettings()` → `{ drawCount: 1|3 }`, default 1; `.saveSettings(settings)`
+- `.loadSettings()` → `{ drawCount: 1|3, back: { pattern, color } }`,
+  with a default for each missing or invalid part; `.saveSettings(settings)`
 
 Keys are prefixed `mobile-solitaire:` since every site on a github.io account
 shares one origin.

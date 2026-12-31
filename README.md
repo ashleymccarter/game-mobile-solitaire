@@ -9,6 +9,7 @@ and JavaScript: no build step, no dependencies, no ads.
 
 - Tap a card to move it to the best spot, or drag it where you want.
 - Tap the stock to draw. Choose draw 1 or draw 3.
+- **Cards** changes the pattern and color of the card backs.
 - Undo takes back moves.
 - When no face-down cards are left and the game can be finished, press **Finish**.
 

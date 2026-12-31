@@ -53,3 +53,10 @@ test('no file refers to an external URL', () => {
   }
   assert.deepEqual(external, []);
 });
+
+test('every card back option has artwork in the stylesheet', async () => {
+  const { PATTERNS, COLORS } = await import('../site/js/backs.js');
+  const css = readFileSync(new URL('../site/style.css', import.meta.url), 'utf8');
+  for (const pattern of PATTERNS) assert.ok(css.includes(`[data-pattern="${pattern}"]`), pattern);
+  for (const color of COLORS) assert.ok(css.includes(`[data-color="${color}"]`), color);
+});

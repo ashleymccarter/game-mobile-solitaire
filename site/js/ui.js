@@ -1,6 +1,7 @@
 import {
   suitOf, rankOf, isRed, newGame, draw, canMove, move, bestMove, isWon, autoStep, canAutoComplete,
 } from './engine.js';
+import { PATTERNS, COLORS } from './backs.js';
 import { newSession, apply, undo, canUndo, addTime } from './session.js';
 import { recordResult } from './stats.js';
 import { createStorage } from './storage.js';
@@ -20,7 +21,7 @@ let backend = null;
 try { backend = window.localStorage; } catch { /* play without saving */ }
 const storage = createStorage(backend);
 
-const settings = storage.loadSettings();
+let settings = storage.loadSettings();
 let session = storage.loadSession() ?? newSession(newGame(settings.drawCount));
 let geo;             // sizes and slot positions
 let places = [];     // card id -> { x, y, z, up, pile, count }
@@ -124,7 +125,7 @@ function render() {
   $('mode').textContent = `Draw ${state.drawCount}`;
   $('moves').textContent = `${state.moves} ${state.moves === 1 ? 'move' : 'moves'}`;
   $('undo').disabled = finishing || !canUndo(session);
-  $('new').disabled = finishing;
+  for (const id of ['new', 'cards', 'stats']) $(id).disabled = finishing;
   const showFinish = !finishing && canAutoComplete(state);
   if ($('finish').hidden === showFinish) $('finish').hidden = !showFinish; // resizes the board, see observer
   renderTime();
@@ -163,9 +164,14 @@ function recordOutcome(won) {
   session = { ...session, recorded: true };
 }
 
+function changeSettings(changes) {
+  settings = { ...settings, ...changes };
+  storage.saveSettings(settings);
+}
+
 function startGame(drawCount) {
   if (session.state.moves > 0) recordOutcome(false);
-  storage.saveSettings({ ...settings, drawCount });
+  changeSettings({ drawCount });
   session = newSession(newGame(drawCount));
   storage.saveSession(session);
   render();
@@ -344,6 +350,28 @@ function showStats() {
   openDialog($('stats-dialog'));
 }
 
+function showBack() {
+  // The dialog gets the current back too, so each pattern previews in the chosen color.
+  for (const el of [board, $('cards-dialog')]) Object.assign(el.dataset, settings.back);
+}
+
+function buildBackPicker(fieldset, part, options) {
+  for (const option of options) {
+    const label = document.createElement('label');
+    label.className = 'choice';
+    label.dataset[part] = option;
+    const input = document.createElement('input');
+    Object.assign(input, { type: 'radio', name: part, value: option, ariaLabel: option });
+    input.checked = settings.back[part] === option;
+    input.addEventListener('change', () => {
+      changeSettings({ back: { ...settings.back, [part]: option } });
+      showBack();
+    });
+    label.append(input, document.createElement('span'));
+    fieldset.append(label);
+  }
+}
+
 function showWin() {
   if (!isWon(session.state)) return;
   $('win-text').textContent = `${formatTime(session.elapsed)}, ${session.state.moves} moves.`;
@@ -352,6 +380,7 @@ function showWin() {
 
 $('new').addEventListener('click', showNewGame);
 $('stats').addEventListener('click', showStats);
+$('cards').addEventListener('click', () => openDialog($('cards-dialog')));
 $('finish').addEventListener('click', finish);
 $('undo').addEventListener('click', () => {
   if (finishing) return;
@@ -387,6 +416,10 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- Start ----------
+
+buildBackPicker($('patterns'), 'pattern', PATTERNS);
+buildBackPicker($('colors'), 'color', COLORS);
+showBack();
 
 // Also fires once on observe(), which does the first render.
 new ResizeObserver(() => {

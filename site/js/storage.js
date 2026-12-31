@@ -1,9 +1,14 @@
+import { cleanBack } from './backs.js';
 import { isValidSession } from './session.js';
 import { emptyStats, isValidStats } from './stats.js';
 
 const PREFIX = 'mobile-solitaire:';
 
-const isValidSettings = (x) => Boolean(x) && (x.drawCount === 1 || x.drawCount === 3);
+// Checked field by field, so settings saved by an older version keep what they have.
+const cleanSettings = (x) => ({
+  drawCount: x?.drawCount === 3 ? 3 : 1,
+  back: cleanBack(x?.back),
+});
 
 export function createStorage(backend) {
   function load(name, isValid) {
@@ -30,7 +35,7 @@ export function createStorage(backend) {
     saveSession: (session) => save('session', session),
     loadStats: () => load('stats', isValidStats) ?? emptyStats(),
     saveStats: (stats) => save('stats', stats),
-    loadSettings: () => load('settings', isValidSettings) ?? { drawCount: 1 },
+    loadSettings: () => cleanSettings(load('settings', () => true)),
     saveSettings: (settings) => save('settings', settings),
   };
 }
