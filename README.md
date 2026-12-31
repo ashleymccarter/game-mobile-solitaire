@@ -1,5 +1,7 @@
 # Klondike Solitaire
 
+## [▶ Play the game](https://ashleymccarter.github.io/game-mobile-solitaire/)
+
 An installable, offline Klondike Solitaire for the phone browser. Plain HTML, CSS
 and JavaScript: no build step, no dependencies, no ads.
 
@@ -26,7 +28,8 @@ repository must be public.
 
 ## Install on Android
 
-Open the site in Chrome, then menu > **Add to Home screen** > **Install**.
+Open [the game](https://ashleymccarter.github.io/game-mobile-solitaire/) in Chrome (not this
+GitHub page, or Chrome installs GitHub instead), then menu > **Add to Home screen** > **Install**.
 
 ## Privacy
 
