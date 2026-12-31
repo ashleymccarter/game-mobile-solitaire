@@ -14,6 +14,7 @@ const PRECACHE = [
   'js/stats.js',
   'js/storage.js',
   'js/ui.js',
+  'backs/flowers.svg',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
