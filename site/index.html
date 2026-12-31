@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Klondike Solitaire</title>
+  <meta name="description" content="Klondike Solitaire. No ads, no tracking, works offline.">
+  <meta name="theme-color" content="#0f5138">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Suits are drawn as shapes because Android may show the characters as emoji. -->
+  <svg class="defs" aria-hidden="true">
+    <symbol id="s0" viewBox="0 0 32 32"><path d="M16 2C13 8 3 12.5 3 20a6.5 6.5 0 0 0 11.5 4.2C14.3 27 13 29 10.5 30h11C19 29 17.7 27 17.5 24.2A6.5 6.5 0 0 0 29 20C29 12.5 19 8 16 2z"/></symbol>
+    <symbol id="s1" viewBox="0 0 32 32"><path d="M16 29C12 23 3 18 3 10.5A6.8 6.8 0 0 1 16 8a6.8 6.8 0 0 1 13 2.5C29 18 20 23 16 29z"/></symbol>
+    <symbol id="s2" viewBox="0 0 32 32"><path d="M16 2a6.6 6.6 0 0 0-5.7 10A6.6 6.6 0 1 0 14.5 23C14.3 26.5 13 29 10.5 30h11C19 29 17.7 26.5 17.5 23a6.6 6.6 0 1 0 4.2-11A6.6 6.6 0 0 0 16 2z"/></symbol>
+    <symbol id="s3" viewBox="0 0 32 32"><path d="M16 2c3 5.5 6.5 10 10.5 14C22.5 20 19 24.5 16 30c-3-5.5-6.5-10-10.5-14C9.5 12 13 7.5 16 2z"/></symbol>
+  </svg>
+
+  <header>
+    <span id="mode"></span>
+    <span id="time" aria-label="Time">0:00</span>
+    <span id="moves"></span>
+  </header>
+
+  <main id="board" aria-label="Solitaire board"></main>
+
+  <button id="finish" type="button" hidden>Finish game</button>
+
+  <footer>
+    <button id="new" type="button">New game</button>
+    <button id="stats" type="button">Stats</button>
+    <button id="undo" type="button">Undo</button>
+  </footer>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <form method="dialog">
+      <h2 id="new-title">New game</h2>
+      <p id="loss-note">The current game will count as a loss.</p>
+      <button value="1">Draw 1</button>
+      <button value="3">Draw 3</button>
+      <button value="" class="quiet">Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="stats-dialog" aria-labelledby="stats-title">
+    <form method="dialog">
+      <h2 id="stats-title">Statistics</h2>
+      <table>
+        <thead><tr><td></td><th scope="col">Draw 1</th><th scope="col">Draw 3</th></tr></thead>
+        <tbody id="stats-body"></tbody>
+      </table>
+      <button value="">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="win-dialog" aria-labelledby="win-title">
+    <form method="dialog">
+      <h2 id="win-title">You won!</h2>
+      <p id="win-text"></p>
+      <button value="new">New game</button>
+      <button value="" class="quiet">Close</button>
+    </form>
+  </dialog>
+
+  <noscript>This game needs JavaScript.</noscript>
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
