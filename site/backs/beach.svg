@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="142" viewBox="0 0 100 142" preserveAspectRatio="none">
+  <!-- The sky is left transparent, so it takes the chosen card color. -->
+  <circle cx="69" cy="31" r="21" fill="#ffe08a" fill-opacity=".3"/>
+  <circle cx="69" cy="31" r="15" fill="#ffd45e"/>
+  <path d="M0 76h100v40H0z" fill="#2ba3b8"/>
+  <path d="M0 86q8-5 16 0t17 0 17 0 17 0 17 0 16 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
+  <path d="M0 106q25-10 50-2t50-4v42H0z" fill="#fff" fill-opacity=".85"/>
+  <path d="M0 110q25-10 50-2t50-4v38H0z" fill="#f2d79b"/>
+  <path d="M25 126q-1-38 12-66l5 2q-10 28-8 64z" fill="#8a5a33"/>
+  <g fill="#2f9e58" stroke="#1d6b3a" stroke-width="1">
+    <path d="M39 61Q24 45 7 62q17-5 32-1z"/>
+    <path d="M39 61Q22 58 13 80q12-13 26-19z"/>
+    <path d="M39 61Q32 40 15 40q15 6 24 21z"/>
+    <path d="M39 61Q46 40 64 45q-15 3-25 16z"/>
+    <path d="M39 61Q56 51 68 68q-15-7-29-7z"/>
+    <path d="M39 61Q52 63 56 83q-7-13-17-22z"/>
+  </g>
+  <path d="M73 98l6 32" stroke="#7a5230" stroke-width="2.5"/>
+  <path d="M52 107a22 20 0 0 1 43-8z" fill="#e8463f"/>
+  <path d="M65 104.5q0-14 8-21 9 5 9 17.5z" fill="#fff"/>
+</svg>

@@ -1,5 +1,5 @@
 // Card back options. The matching artwork is in style.css, keyed by these ids.
-export const PATTERNS = ['flowers', 'lattice', 'stripes', 'dots', 'diamonds', 'waves', 'plain'];
+export const PATTERNS = ['flowers', 'beach', 'lattice', 'stripes', 'dots', 'diamonds', 'waves', 'plain'];
 export const COLORS = ['blue', 'red', 'purple', 'pink', 'orange', 'black'];
 
 export const DEFAULT_BACK = { pattern: 'lattice', color: 'blue' };
